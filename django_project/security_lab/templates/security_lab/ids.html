@@ -1,0 +1,50 @@
+<!DOCTYPE html>
+<html lang="zh-TW">
+<head>
+    <meta charset="UTF-8">
+    <title>IDS 偵測</title>
+    <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.2/dist/css/bootstrap.min.css" rel="stylesheet">
+</head>
+
+<body>
+<nav class="navbar navbar-dark bg-dark">
+    <div class="container">
+        <a class="navbar-brand" href="/">DDoS IDS 系統</a>
+    </div>
+</nav>
+
+<div class="container mt-5">
+    <h2 class="text-center mb-4">入侵偵測系統（IDS）</h2>
+
+    <form method="post" class="card card-body">
+        {% csrf_token %}
+
+        <div class="mb-3">
+            <label class="form-label">每秒封包數（PPS）</label>
+            <input type="number" name="pps" class="form-control" required>
+        </div>
+
+        <div class="mb-3">
+            <label class="form-label">每秒請求數（RPS）</label>
+            <input type="number" name="rps" class="form-control" required>
+        </div>
+
+        <div class="mb-3">
+            <label class="form-label">平均封包大小（Bytes）</label>
+            <input type="number" name="pkt_size" class="form-control" required>
+        </div>
+
+        <button class="btn btn-danger w-100">
+            執行 IDS 偵測
+        </button>
+    </form>
+
+    {% if result %}
+    <div class="alert alert-info mt-4 text-center">
+        <strong>偵測結果：</strong> {{ result }}
+    </div>
+    {% endif %}
+</div>
+
+</body>
+</html>
